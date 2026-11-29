@@ -14,23 +14,59 @@ Both entries describe `com.spotify.client`, so a device can only have one of the
 installed at a time. The IPA itself is **not** hosted on GitHub: `downloadURL` points at
 file storage outside it.
 
+> **What this repository is.** Source metadata and the tooling that produces it: the two
+> `apps.json` files, the app-entry templates, the landing page, and `scripts/`. The JSON
+> is generated from a build by `scripts/altsource.py` — do not edit it by hand, the next
+> publish rewrites it. The app itself lives in
+> [zbzxbg/EeveeSpotifyEvolved](https://github.com/zbzxbg/EeveeSpotifyEvolved); issues,
+> feature requests and bug reports belong there, not here.
+
 ## Publishing a release
 
-Actions → **Publish a build to the source** → *Run workflow*:
+The two IPAs come from the project's *Build IPA* workflows, which must be run on `main`
+(so the tweak version matches the release) with `upload_method: filebin` — the artefact
+needs to be reachable as a plain file, and downloading a workflow artefact through the API
+needs a token this repository does not have.
+
+There are two ways to turn those two files into a release.
+
+### 1. The workflow (needs `workflow_dispatch`)
+
+Actions → **Publish a build to the source** → *Run workflow*, once per variant:
 
 | Input | What goes there |
 |---|---|
 | `variant` | `plain` or `patched` — which file to update |
-| `ipa_url` | direct link to the built `.ipa` (from the project's *Build IPA* workflows; upload the artefact somewhere that serves the file itself) |
+| `ipa_url` | direct link to the built `.ipa` (a filebin link works: it serves the file to a non-browser User-Agent) |
 | `marketing_version` | the tweak version, e.g. `2.5.0` |
 | `notes` | what changed, plain text |
 | `keep_url` | skips catbox and keeps `ipa_url` as the download link; the IPA must already be stamped |
 
-The run stamps the IPA, uploads it, appends the version to the source and pushes the
+The run stamps the IPA, uploads it, merges the version into the source and pushes the
 JSON. GitHub Pages serves the result a minute later.
 
 `CATBOX_USERHASH` is optional: without it the uploads are anonymous (fine, but they
 cannot be deleted from the catbox account later).
+
+### 2. Locally, without the GitHub API
+
+Some networks cannot reach the Actions API at all (404 on `dispatches` while `git push`
+still works). `scripts/publish_local.py` is the same pipeline on a machine:
+
+```
+python3 scripts/publish_local.py \
+    --version 2.5.0 \
+    --notes-file notes.txt \
+    --plain-url   https://filebin.net/<bin>/EeveeSpotify-2.5.0-9.2.2-orion.ipa \
+    --patched-url https://filebin.net/<bin>/EeveeSpotify-2.5.0-9.2.2-orion-patched.ipa \
+    --push
+```
+
+It downloads (or takes local paths with `--plain-ipa` / `--patched-ipa`), stamps, uploads
+to catbox, verifies the size catbox reports, merges the version, validates both sources and
+— with `--push` — commits and pushes. Uploads are cached in `_build/catbox-uploads.json`,
+so re-running the same release does not push 150 MB again. Omit one variant to publish
+only the other.
 
 ### Why the build number is rewritten
 
