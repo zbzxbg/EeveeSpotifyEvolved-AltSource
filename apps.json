@@ -7,6 +7,92 @@
   "website": "https://github.com/zbzxbg/EeveeSpotifyEvolved",
   "tintColor": "#1DB954",
   "nsfw": false,
-  "apps": [],
+  "apps": [
+    {
+      "name": "Spotify (EeveeSpotify Evolved)",
+      "bundleIdentifier": "com.spotify.client",
+      "developerName": "zbzxbg",
+      "subtitle": "Spotify, arranged like Apple Music",
+      "localizedDescription": "Spotify with the EeveeSpotify Evolved tweak built in. Lyrics come from 12 sources with word-by-word timing, the now-playing page follows Apple Music's layout, the lock screen gets lyrics and animated artwork, and the tweak brings its own settings page (lyrics sources and their order, per-song source overrides, audio effects, sleep timer, listening stats, app icons).\n\nThis is the unpatched IPA: pick it for a free or enterprise certificate, SideStore, AltStore, Sideloadly and LiveContainer. TrollStore does not need the patched shim either, but it works the same way.\n\niOS 17.4 or later. The base app is Spotify 9.2.2. No offline downloads, no lossless.\n\nNot affiliated with Spotify AB. Builds are produced by the project's own GitHub Actions from a Spotify copy you supply yourself; nothing here ships Spotify's App Store binary.",
+      "iconURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/app-icon.png",
+      "tintColor": "#1DB954",
+      "category": "entertainment",
+      "screenshots": [
+        {
+          "imageURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/player.jpg",
+          "width": 828,
+          "height": 1704
+        },
+        {
+          "imageURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/lyrics.jpg",
+          "width": 828,
+          "height": 1704
+        },
+        {
+          "imageURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/album.jpg",
+          "width": 828,
+          "height": 1704
+        },
+        {
+          "imageURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/artist.jpg",
+          "width": 828,
+          "height": 1704
+        }
+      ],
+      "versions": [
+        {
+          "version": "9.2.2",
+          "buildVersion": "920222987",
+          "marketingVersion": "2.4.0",
+          "date": "2026-11-29T06:42:07Z",
+          "localizedDescription": "First build published to the side-load source - the same build as the 2.4.0 release.\n\nNew\n- Import a Spotify data export into Listening stats (.zip, folder or JSON; re-importing the same file counts nothing twice)\n- Spotify features page: Spotify's own switches in one place, plus Hide AI badges\n- Settings search: find a setting by name or alias\n\nFixes\n- Podcast transports are no longer pushed off screen, and the switch-to-audio pill stays available\n- Playlist pills no longer disappear after scrolling, and the Create tab has no blank circle under the glass tab bar\n- Listening stats: \"All time\" no longer starts at the day the feature was enabled\n- Lyrics are fetched before Spotify asks for them\n\nChanged\n- Settings is grouped by object; the log tools moved to the root page\n- The Create tab is shown by default, and Canvas is off by default on iPad",
+          "downloadURL": "https://files.catbox.moe/0ehsvk.ipa",
+          "size": 155108075,
+          "sha256": "08c4c731a78cdd05f28372c578d06301a4d2f0d5e62f9c1c826b931f9b34a48e",
+          "minOSVersion": "17.4"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.applesignin",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.carplay-audio",
+          "com.apple.developer.declared-age-range",
+          "com.apple.developer.game-center",
+          "com.apple.developer.group-session",
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access",
+          "com.apple.developer.networking.multicast",
+          "com.apple.developer.networking.wifi-info",
+          "com.apple.developer.siri",
+          "com.apple.developer.storekit.custom-purchase-link.allowed-regions",
+          "com.apple.developer.ubiquity-kvstore-identifier",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "This will let you play your imported music on Spotify.",
+          "NSBluetoothAlwaysUsageDescription": "This lets you unlock new ways of interacting with other devices compatible with Spotify via Bluetooth.",
+          "NSCalendarsUsageDescription": "This lets Spotify view and add events to your calendar.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "This lets Spotify add events to your calendar.",
+          "NSCameraUsageDescription": "This lets you use your camera to scan or upload images.",
+          "NSContactsUsageDescription": "This lets Spotify access calendars you may have shared with your contacts.",
+          "NSFaceIDUsageDescription": "This lets you set access restrictions using Face ID.",
+          "NSHealthShareUsageDescription": "Spotify will use HealthKit data to provide personalised audio recommendations for your workouts.",
+          "NSHealthUpdateUsageDescription": "Spotify will use HealthKit data to provide personalised audio recommendations for your workouts.",
+          "NSLocalNetworkUsageDescription": "This lets you listen on different devices. Spotify will also get access to local audio files.",
+          "NSLocationWhenInUseUsageDescription": "Your location is used to improve your recommendations and experience on Spotify.",
+          "NSMicrophoneUsageDescription": "This lets you control Spotify using your voice.",
+          "NSMotionUsageDescription": "Used for head-gesture track controls on supported headphones.",
+          "NSPhotoLibraryAddUsageDescription": "This lets you save images to your Photo Library.",
+          "NSPhotoLibraryUsageDescription": "This lets you select images from your Photo Library.",
+          "NSUserTrackingUsageDescription": "Your data will be used to deliver personalized ads or content to you."
+        }
+      }
+    }
+  ],
   "news": []
 }
