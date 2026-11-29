@@ -10,6 +10,9 @@ An [AltStore / SideStore source](https://faq.altstore.io/developers/make-a-sourc
 
 Landing page (GitHub Pages): <https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/>
 
+Telegram channel (every release is posted as a file, sha256 in the caption):
+<https://t.me/zbzxbg>
+
 Both entries describe `com.spotify.client`, so a device can only have one of the two
 installed at a time. The IPA itself is **not** hosted on GitHub: `downloadURL` points at
 file storage outside it.
