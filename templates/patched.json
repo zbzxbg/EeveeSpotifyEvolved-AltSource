@@ -8,10 +8,26 @@
   "tintColor": "#1DB954",
   "category": "entertainment",
   "screenshots": [
-    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/player.jpg",
-    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/lyrics.jpg",
-    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/album.jpg",
-    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/artist.jpg"
+    {
+      "imageURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/player.jpg",
+      "width": 828,
+      "height": 1704
+    },
+    {
+      "imageURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/lyrics.jpg",
+      "width": 828,
+      "height": 1704
+    },
+    {
+      "imageURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/album.jpg",
+      "width": 828,
+      "height": 1704
+    },
+    {
+      "imageURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/artist.jpg",
+      "width": 828,
+      "height": 1704
+    }
   ],
   "versions": []
 }

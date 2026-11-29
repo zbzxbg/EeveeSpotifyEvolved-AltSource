@@ -7,9 +7,6 @@
   "website": "https://github.com/zbzxbg/EeveeSpotifyEvolved",
   "tintColor": "#1DB954",
   "nsfw": false,
-  "featuredApps": [
-    "com.spotify.client"
-  ],
   "apps": [],
   "news": []
 }
