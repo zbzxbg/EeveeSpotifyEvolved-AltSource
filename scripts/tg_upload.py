@@ -37,6 +37,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from altsource import inspect_ipa  # noqa: E402
 
 REPO_URL = "https://github.com/zbzxbg/EeveeSpotifyEvolved"
+# Jailbroken users read the channel too; their package is the .deb pair in the
+# same release. `/releases/latest` rather than `/releases` so nobody lands on an
+# older version and downloads the wrong one.
+DEB_URL = "https://github.com/zbzxbg/EeveeSpotifyEvolved/releases/latest"
 
 VARIANTS = ("plain", "patched")
 
@@ -63,6 +67,8 @@ def caption_for(path: pathlib.Path, version: str, variant: str) -> str:
             f"<blockquote><i>{info.sha256}</i></blockquote>",
             "Made For:",
             f"<blockquote>{REPO_URL}</blockquote>",
+            "rootless / roothide deb:",
+            f"<blockquote>{DEB_URL}</blockquote>",
         ]
     )
 
