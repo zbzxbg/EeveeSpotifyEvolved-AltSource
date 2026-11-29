@@ -1,0 +1,191 @@
+name: Publish a build to the source
+
+# One dispatch = one entry in the source JSON.
+#
+# The IPA comes in by URL because the build workflows attach their output as a
+# workflow artefact, and downloading an artefact from another repository needs
+# a token that would otherwise sit in this one. Upload the artefact somewhere
+# direct (catbox, litterbox, your own host - anything that serves the `.ipa`
+# itself) and paste that link here; this workflow stamps it, stores it and
+# updates `apps.json` / `apps-patched.json`.
+#
+# Why the IPA is stamped: AltStore compares `version` *and* `buildVersion` of
+# the installed app with the first entry of `versions`, and verifies both
+# against the IPA when installing. The tweak keeps Spotify's `9.2.2` as its
+# version, so only the build number can move - `stamp` makes it
+# `spotify build + release` and records the original in
+# `EeveeSpotifySpotifyBuild`. Without that, every release would look identical
+# to AltStore and no update would ever be offered.
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "Which source to update"
+        required: true
+        type: choice
+        options:
+          - plain
+          - patched
+      ipa_url:
+        description: "Direct download URL of the built IPA (must serve the .ipa itself)"
+        required: true
+        type: string
+      marketing_version:
+        description: "Tweak version shown in AltStore, e.g. 2.5.0"
+        required: true
+        type: string
+      notes:
+        description: "What changed, plain text (one line per point)"
+        required: true
+        type: string
+      keep_url:
+        description: "Use ipa_url as the download link and skip catbox (the IPA must already be stamped)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  # catbox rejects anything above 200 MB; Spotify's decrypted app plus the
+  # tweak lands around 150 MB, so this only fires if a base app grows a lot.
+  CATBOX_LIMIT_BYTES: "209715200"
+
+jobs:
+  publish:
+    name: Publish ${{ inputs.marketing_version }} (${{ inputs.variant }})
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve the files for this variant
+        run: |
+          case "${{ inputs.variant }}" in
+            plain)   SOURCE=apps.json;         TEMPLATE=templates/plain.json ;;
+            patched) SOURCE=apps-patched.json; TEMPLATE=templates/patched.json ;;
+            *) echo "::error::unknown variant ${{ inputs.variant }}"; exit 1 ;;
+          esac
+          echo "SOURCE=$SOURCE" >> "$GITHUB_ENV"
+          echo "TEMPLATE=$TEMPLATE" >> "$GITHUB_ENV"
+          echo "IPA=build/${{ inputs.variant }}.ipa" >> "$GITHUB_ENV"
+          echo "Updating $SOURCE from $TEMPLATE"
+
+      - name: Download the IPA
+        env:
+          IPA_URL: ${{ inputs.ipa_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          curl -fL --retry 3 --retry-delay 5 -o "$IPA" "$IPA_URL"
+          SIZE=$(stat -c%s "$IPA")
+          echo "downloaded $SIZE bytes"
+          [ "$SIZE" -gt 50000000 ] || {
+            echo "::error::that is not a full IPA ($SIZE bytes) - check that ipa_url serves the file itself"
+            exit 1
+          }
+          file "$IPA"
+
+      - name: Stamp a build number for this release
+        if: ${{ inputs.keep_url != true }}
+        run: |
+          set -euo pipefail
+          python3 scripts/altsource.py stamp --ipa "$IPA" --release-version "${{ inputs.marketing_version }}"
+
+      - name: Check the IPA fits the host
+        if: ${{ inputs.keep_url != true }}
+        run: |
+          set -euo pipefail
+          SIZE=$(stat -c%s "$IPA")
+          if [ "$SIZE" -gt "$CATBOX_LIMIT_BYTES" ]; then
+            echo "::error::the stamped IPA is $SIZE bytes, above the 200 MB catbox limit."
+            echo "::error::Either point keep_url at your own host, or move the download host."
+            exit 1
+          fi
+
+      - name: Upload the IPA to catbox
+        if: ${{ inputs.keep_url != true }}
+        env:
+          CATBOX_USERHASH: ${{ secrets.CATBOX_USERHASH }}
+        run: |
+          set -euo pipefail
+          ARGS=(-fsS --retry 3 --retry-delay 10 -A "Mozilla/5.0")
+          if [ -n "${CATBOX_USERHASH:-}" ]; then
+            ARGS+=(-F "userhash=$CATBOX_USERHASH")
+          fi
+          URL=$(curl "${ARGS[@]}" -F reqtype=fileupload -F "fileToUpload=@$IPA" \
+                  https://catbox.moe/user/api.php)
+          case "$URL" in
+            https://*) ;;
+            *) echo "::error::catbox did not return a URL: $URL"; exit 1 ;;
+          esac
+          echo "uploaded: $URL"
+          LOCAL=$(stat -c%s "$IPA")
+          REMOTE=$(curl -fsSI -A "Mozilla/5.0" "$URL" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}')
+          echo "local=$LOCAL remote=${REMOTE:-unknown}"
+          if [ -n "${REMOTE:-}" ] && [ "$REMOTE" != "$LOCAL" ]; then
+            echo "::error::catbox reports $REMOTE bytes but the file is $LOCAL - refusing to publish a broken link"
+            exit 1
+          fi
+          echo "DOWNLOAD_URL=$URL" >> "$GITHUB_ENV"
+
+      - name: Keep the provided URL
+        if: ${{ inputs.keep_url == true }}
+        run: |
+          set -euo pipefail
+          echo "DOWNLOAD_URL=${{ inputs.ipa_url }}" >> "$GITHUB_ENV"
+          if ! python3 scripts/altsource.py inspect --ipa "$IPA" --json \
+               | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin)["originalBuildVersion"] else 1)'; then
+            echo "::warning::this IPA carries no stamped build number, so AltStore will not see later releases as updates."
+          fi
+
+      - name: Update the source file
+        env:
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$NOTES" > build/notes.txt
+          python3 scripts/altsource.py update \
+            --source "$SOURCE" \
+            --template "$TEMPLATE" \
+            --ipa "$IPA" \
+            --marketing-version "${{ inputs.marketing_version }}" \
+            --notes-file build/notes.txt \
+            --download-url "$DOWNLOAD_URL"
+
+      - name: Validate both sources
+        run: |
+          set -euo pipefail
+          python3 scripts/altsource.py validate apps.json
+          python3 scripts/altsource.py validate apps-patched.json
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "zbzxbg"
+          git config user.email "yuanhainigu@outlook.com"
+          git add "$SOURCE"
+          if git diff --cached --quiet; then
+            echo "nothing to commit - the source already describes this build"
+            exit 0
+          fi
+          git commit -m "Publish ${{ inputs.marketing_version }} to the ${{ inputs.variant }} source"
+          git push
+
+      - name: Summarize
+        if: ${{ success() }}
+        run: |
+          {
+            echo "### ${{ inputs.variant }} source updated"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Version | \`${{ inputs.marketing_version }}\` over Spotify \`$(python3 scripts/altsource.py inspect --ipa "$IPA" --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])')\` |"
+            echo "| Download | <$DOWNLOAD_URL> |"
+            echo "| Size | $(stat -c%s "$IPA") bytes |"
+            echo "| sha256 | \`$(sha256sum "$IPA" | cut -d' ' -f1)\` |"
+            echo ""
+            echo "Source URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/$SOURCE"
+          } >> "$GITHUB_STEP_SUMMARY"

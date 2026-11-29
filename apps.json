@@ -1,0 +1,15 @@
+{
+  "name": "EeveeSpotify Evolved",
+  "identifier": "com.zbzxbg.eeveespotifyevolved",
+  "subtitle": "Spotify, arranged like Apple Music",
+  "description": "Spotify with EeveeSpotify Evolved built in: Apple-Music-style lyrics (12 sources, word-by-word), lock screen lyrics, a redesigned now-playing page, listening stats and a settings page of its own.\n\nUse this source with AltStore, SideStore or anything else that reads an AltStore source. The build here is the unpatched IPA, which is the right one for a free or enterprise certificate, SideStore, AltStore and Sideloadly. If a re-signed app misbehaves around login or the keychain, switch to the patched source instead.\n\nRequirements: iOS 17.4 or later, and Spotify 9.2.2 as the base app. No offline downloads and no lossless audio - those are out of scope, see the project's common_issues.md.\n\nProject and release notes: https://github.com/zbzxbg/EeveeSpotifyEvolved",
+  "iconURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/source-icon.png",
+  "website": "https://github.com/zbzxbg/EeveeSpotifyEvolved",
+  "tintColor": "#1DB954",
+  "nsfw": false,
+  "featuredApps": [
+    "com.spotify.client"
+  ],
+  "apps": [],
+  "news": []
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EeveeSpotify Evolved — sideload source</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+    max-width: 46rem;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0d0d0f;
+    color: #eceff1;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  p.lede { color: #a6adb4; margin: 0 0 2rem; }
+  section {
+    border: 1px solid #2a2d31;
+    border-radius: 14px;
+    padding: 1.25rem 1.25rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+  h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  p { margin: .5rem 0; }
+  .muted { color: #8f979e; font-size: .875rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .875rem; }
+  a.button {
+    display: inline-block;
+    padding: .5rem .9rem;
+    border-radius: 999px;
+    border: 1px solid #2f3337;
+    color: #eceff1;
+    text-decoration: none;
+    font-size: .875rem;
+  }
+  a.button:hover { border-color: #1db954; }
+  code {
+    font-size: .8125rem;
+    word-break: break-all;
+    color: #9fd8ad;
+  }
+  footer { color: #8f979e; font-size: .8125rem; margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+
+<h1>EeveeSpotify Evolved</h1>
+<p class="lede">Spotify with the EeveeSpotify Evolved tweak built in — add one of these sources to AltStore or SideStore.</p>
+
+<section>
+  <h2>Main source — unpatched IPA</h2>
+  <p>For a free or enterprise certificate, SideStore, AltStore and Sideloadly. This is the build the project recommends.</p>
+  <p class="muted"><code>apps.json</code></p>
+  <div class="links">
+    <a class="button" href="altstore://source?url=https%3A%2F%2Fzbzxbg.github.io%2FEeveeSpotifyEvolved-AltSource%2Fapps.json">Add to AltStore</a>
+    <a class="button" href="sidestore://source?url=https%3A%2F%2Fzbzxbg.github.io%2FEeveeSpotifyEvolved-AltSource%2Fapps.json">Add to SideStore</a>
+    <a class="button" href="apps.json">View source JSON</a>
+  </div>
+</section>
+
+<section>
+  <h2>Patched source — with zxPluginsInject</h2>
+  <p>The same build plus the sideload shim. Use it when an unpatched install gets through but cannot sign in or misbehaves around the keychain, and for TrollStore.</p>
+  <p class="muted">Do not add both sources at once — both describe <code>com.spotify.client</code>, so only one can be installed.</p>
+  <p class="muted"><code>apps-patched.json</code></p>
+  <div class="links">
+    <a class="button" href="altstore://source?url=https%3A%2F%2Fzbzxbg.github.io%2FEeveeSpotifyEvolved-AltSource%2Fapps-patched.json">Add to AltStore</a>
+    <a class="button" href="sidestore://source?url=https%3A%2F%2Fzbzxbg.github.io%2FEeveeSpotifyEvolved-AltSource%2Fapps-patched.json">Add to SideStore</a>
+    <a class="button" href="apps-patched.json">View source JSON</a>
+  </div>
+</section>
+
+<section>
+  <h2>Before you install</h2>
+  <p>iOS 17.4 or later, with Spotify 9.2.2 as the base app.</p>
+  <p>No offline downloads and no lossless audio — those are out of scope for this project.</p>
+  <p>Not affiliated with Spotify AB.</p>
+</section>
+
+<footer>
+  <a href="https://github.com/zbzxbg/EeveeSpotifyEvolved">github.com/zbzxbg/EeveeSpotifyEvolved</a>
+</footer>
+
+</body>
+</html>

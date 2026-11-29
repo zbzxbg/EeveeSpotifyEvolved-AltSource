@@ -1,0 +1,17 @@
+{
+  "name": "Spotify (EeveeSpotify Evolved)",
+  "bundleIdentifier": "com.spotify.client",
+  "developerName": "zbzxbg",
+  "subtitle": "Spotify, arranged like Apple Music",
+  "localizedDescription": "Spotify with the EeveeSpotify Evolved tweak built in. Lyrics come from 12 sources with word-by-word timing, the now-playing page follows Apple Music's layout, the lock screen gets lyrics and animated artwork, and the tweak brings its own settings page (lyrics sources and their order, per-song source overrides, audio effects, sleep timer, listening stats, app icons).\n\nThis is the unpatched IPA: pick it for a free or enterprise certificate, SideStore, AltStore, Sideloadly and LiveContainer. TrollStore does not need the patched shim either, but it works the same way.\n\niOS 17.4 or later. The base app is Spotify 9.2.2. No offline downloads, no lossless.\n\nNot affiliated with Spotify AB. Builds are produced by the project's own GitHub Actions from a Spotify copy you supply yourself; nothing here ships Spotify's App Store binary.",
+  "iconURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/app-icon.png",
+  "tintColor": "#1DB954",
+  "category": "entertainment",
+  "screenshots": [
+    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/player.jpg",
+    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/lyrics.jpg",
+    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/album.jpg",
+    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/artist.jpg"
+  ],
+  "versions": []
+}

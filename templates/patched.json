@@ -1,0 +1,17 @@
+{
+  "name": "Spotify (EeveeSpotify Evolved, patched)",
+  "bundleIdentifier": "com.spotify.client",
+  "developerName": "zbzxbg",
+  "subtitle": "EeveeSpotify Evolved with the sideload shim",
+  "localizedDescription": "The same EeveeSpotify Evolved build, plus zxPluginsInject.dylib. The shim rebinds the keychain access group, neuters iCloud entitlements and stubs app groups, which is what re-signed installs need when login or the keychain breaks.\n\nUse this if the unpatched build installs but cannot sign in, or if you install with TrollStore. Do not use it with LiveContainer - it virtualises the same things itself and the shim conflicts; take the unpatched build from the main source instead.\n\nBoth sources describe com.spotify.client, so only one of them can be installed at a time.\n\niOS 17.4 or later. The base app is Spotify 9.2.2. No offline downloads, no lossless.\n\nNot affiliated with Spotify AB.",
+  "iconURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/app-icon.png",
+  "tintColor": "#1DB954",
+  "category": "entertainment",
+  "screenshots": [
+    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/player.jpg",
+    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/lyrics.jpg",
+    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/album.jpg",
+    "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/screenshots/artist.jpg"
+  ],
+  "versions": []
+}

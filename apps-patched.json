@@ -1,0 +1,15 @@
+{
+  "name": "EeveeSpotify Evolved (patched shim)",
+  "identifier": "com.zbzxbg.eeveespotifyevolved.patched",
+  "subtitle": "Same tweak plus zxPluginsInject, for re-signed installs",
+  "description": "The same EeveeSpotify Evolved build as the main source, plus zxPluginsInject.dylib: a sideload shim that rebinds the keychain access group, neuters iCloud entitlements and stubs app groups.\n\nPick this one when the app installs but misbehaves around login or the keychain after it has been re-signed, and for TrollStore (which does not re-sign, so the shim is not strictly needed there). LiveContainer virtualises keychain/app groups/preferences itself, so it wants the unpatched build from the main source instead - do not add both sources at once.\n\nBoth sources describe com.spotify.client, so a device can only have one of them installed at a time.\n\nRequirements: iOS 17.4 or later, and Spotify 9.2.2 as the base app. No offline downloads and no lossless audio.",
+  "iconURL": "https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/assets/source-icon.png",
+  "website": "https://github.com/zbzxbg/EeveeSpotifyEvolved",
+  "tintColor": "#1DB954",
+  "nsfw": false,
+  "featuredApps": [
+    "com.spotify.client"
+  ],
+  "apps": [],
+  "news": []
+}
