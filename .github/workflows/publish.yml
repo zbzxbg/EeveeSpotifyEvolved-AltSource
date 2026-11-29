@@ -57,6 +57,15 @@ jobs:
   publish:
     name: Publish ${{ inputs.marketing_version }} (${{ inputs.variant }})
     runs-on: ubuntu-latest
+    # The Telegram secrets are mirrored into the environment because the
+    # `secrets` context is not available in a step-level `if:`; the step below
+    # checks these instead, so the workflow still runs without them.
+    env:
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+      TG_SESSION: ${{ secrets.TG_SESSION }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -174,6 +183,20 @@ jobs:
           git commit -m "Publish ${{ inputs.marketing_version }} to the ${{ inputs.variant }} source"
           # Explicit refspec: a workflow_dispatch checkout can leave HEAD detached.
           git push origin HEAD:main
+
+      # 150 MB does not fit the HTTP Bot API (50 MB), and handing Telegram the
+      # catbox URL does not work either - its fetchers refuse both catbox and
+      # GitHub. So this uploads over MTProto as the bot, which has no such cap.
+      - name: Post the build to the Telegram channel
+        if: ${{ env.TG_BOT_TOKEN != '' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet telethon
+          python3 scripts/tg_upload.py \
+            --file "$IPA" \
+            --version "${{ inputs.marketing_version }}" \
+            --variant "${{ inputs.variant }}"
 
       - name: Summarize
         if: ${{ success() }}

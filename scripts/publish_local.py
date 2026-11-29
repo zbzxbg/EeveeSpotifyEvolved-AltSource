@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import http.client
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -143,6 +144,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--notes-file", default="", help="file with the release notes")
     parser.add_argument("--workdir", default="_build", help="where downloads and the upload cache live")
     parser.add_argument("--push", action="store_true", help="commit and push the updated sources")
+    parser.add_argument(
+        "--tg",
+        action="store_true",
+        help="also post each IPA to the Telegram channel (needs the TG_* environment)",
+    )
     for variant in VARIANTS:
         parser.add_argument(f"--{variant}-ipa", default="", help=f"local {variant} IPA")
         parser.add_argument(f"--{variant}-url", default="", help=f"direct URL of the {variant} IPA")
@@ -194,6 +200,20 @@ def main(argv: list[str] | None = None) -> int:
             "--download-url", url,
         )
         run_script("validate", str(source))
+
+        if args.tg:
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "tg_upload.py"),
+                    "--file", str(ipa),
+                    "--version", args.version,
+                    "--variant", variant,
+                ],
+                cwd=ROOT,
+                env=os.environ,
+                check=True,
+            )
 
     if args.push:
         changes = subprocess.run(

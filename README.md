@@ -68,6 +68,27 @@ to catbox, verifies the size catbox reports, merges the version, validates both 
 so re-running the same release does not push 150 MB again. Omit one variant to publish
 only the other.
 
+### Posting to Telegram
+
+With these repository secrets set, a publish also posts the IPA itself to the channel
+(<https://t.me/zbzxbg>) — and the step is skipped when they are absent:
+
+| secret | where it comes from |
+|---|---|
+| `TG_API_ID`, `TG_API_HASH` | an app at <https://my.telegram.org> → *API development tools* |
+| `TG_BOT_TOKEN` | [@BotFather](https://t.me/BotFather); the bot must be an admin of the channel |
+| `TG_CHAT_ID` | `@zbzxbg` |
+| `TG_SESSION` | optional Telethon `StringSession`, saves one login per run |
+
+The upload goes over **MTProto**, not the Bot API. The Bot API caps uploads at 50 MB, and
+its "fetch this URL" mode is refused for both catbox and GitHub (only a handful of hosts
+work), so a 150 MB IPA can only arrive over MTProto — which is also how the channel this
+one replaces used to publish its builds. The caption is generated from the IPA (version,
+base Spotify, `minOSVersion`, sha256, project link); release notes stay on GitHub.
+
+Locally the same thing is `python3 scripts/publish_local.py … --tg`, which shells out to
+`scripts/tg_upload.py` once per variant.
+
 ### Why the build number is rewritten
 
 AltStore offers an update when the source's `version` or `buildVersion` differs from the
