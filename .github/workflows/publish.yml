@@ -172,7 +172,8 @@ jobs:
             exit 0
           fi
           git commit -m "Publish ${{ inputs.marketing_version }} to the ${{ inputs.variant }} source"
-          git push
+          # Explicit refspec: a workflow_dispatch checkout can leave HEAD detached.
+          git push origin HEAD:main
 
       - name: Summarize
         if: ${{ success() }}
