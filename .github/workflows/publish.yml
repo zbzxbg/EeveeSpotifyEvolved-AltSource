@@ -89,13 +89,13 @@ jobs:
           file "$IPA"
 
       - name: Stamp a build number for this release
-        if: ${{ inputs.keep_url != true }}
+        if: ${{ !inputs.keep_url }}
         run: |
           set -euo pipefail
           python3 scripts/altsource.py stamp --ipa "$IPA" --release-version "${{ inputs.marketing_version }}"
 
       - name: Check the IPA fits the host
-        if: ${{ inputs.keep_url != true }}
+        if: ${{ !inputs.keep_url }}
         run: |
           set -euo pipefail
           SIZE=$(stat -c%s "$IPA")
@@ -106,7 +106,7 @@ jobs:
           fi
 
       - name: Upload the IPA to catbox
-        if: ${{ inputs.keep_url != true }}
+        if: ${{ !inputs.keep_url }}
         env:
           CATBOX_USERHASH: ${{ secrets.CATBOX_USERHASH }}
         run: |
@@ -132,7 +132,7 @@ jobs:
           echo "DOWNLOAD_URL=$URL" >> "$GITHUB_ENV"
 
       - name: Keep the provided URL
-        if: ${{ inputs.keep_url == true }}
+        if: ${{ inputs.keep_url }}
         run: |
           set -euo pipefail
           echo "DOWNLOAD_URL=${{ inputs.ipa_url }}" >> "$GITHUB_ENV"
@@ -178,15 +178,20 @@ jobs:
       - name: Summarize
         if: ${{ success() }}
         run: |
+          set -euo pipefail
+          SPOTIFY_VERSION=$(python3 scripts/altsource.py inspect --ipa "$IPA" --json \
+                            | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])')
+          SIZE=$(stat -c%s "$IPA")
+          HASH=$(sha256sum "$IPA" | cut -d' ' -f1)
           {
             echo "### ${{ inputs.variant }} source updated"
             echo ""
             echo "| | |"
             echo "|---|---|"
-            echo "| Version | \`${{ inputs.marketing_version }}\` over Spotify \`$(python3 scripts/altsource.py inspect --ipa "$IPA" --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])')\` |"
+            echo "| Version | \`${{ inputs.marketing_version }}\` over Spotify \`$SPOTIFY_VERSION\` |"
             echo "| Download | <$DOWNLOAD_URL> |"
-            echo "| Size | $(stat -c%s "$IPA") bytes |"
-            echo "| sha256 | \`$(sha256sum "$IPA" | cut -d' ' -f1)\` |"
+            echo "| Size | $SIZE bytes |"
+            echo "| sha256 | \`$HASH\` |"
             echo ""
             echo "Source URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/$SOURCE"
           } >> "$GITHUB_STEP_SUMMARY"
