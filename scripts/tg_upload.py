@@ -38,10 +38,7 @@ from altsource import inspect_ipa  # noqa: E402
 
 REPO_URL = "https://github.com/zbzxbg/EeveeSpotifyEvolved"
 
-HINTS = {
-    "plain": "for SideStore / AltStore / free certificate",
-    "patched": "pick this one OR the unpatched build, not both",
-}
+VARIANTS = ("plain", "patched")
 
 
 def env(name: str, default: str = "") -> str:
@@ -52,15 +49,22 @@ def env(name: str, default: str = "") -> str:
 
 
 def caption_for(path: pathlib.Path, version: str, variant: str) -> str:
+    """HTML caption: bold version line, the sha256 quoted *and* italic, the
+    project link quoted. Telegram renders ``<blockquote>`` and ``<i>`` natively,
+    and its web preview keeps the plain-text fallback readable."""
     info = inspect_ipa(path)
-    title = "unpatched" if variant == "plain" else "patched (zxPluginsInject)"
-    lines = [
-        f"EeveeSpotify Evolved v{version} · {title}",
-        f"Spotify {info.short_version} · iOS {info.minimum_os or '17.4'}+ · {HINTS[variant]}",
-        f"sha256 {info.sha256}",
-        f"made for {REPO_URL}",
-    ]
-    return "\n".join(lines)
+    title = f"v{version}-plain" if variant == "plain" else f"v{version}-patched(zxPluginsInject)"
+    ios = info.minimum_os or "17.4"
+    return "\n".join(
+        [
+            f"<b>{title}</b>",
+            f"Support Spotify {info.short_version} · iOS {ios}+",
+            "sha256:",
+            f"<blockquote><i>{info.sha256}</i></blockquote>",
+            "Made For:",
+            f"<blockquote>{REPO_URL}</blockquote>",
+        ]
+    )
 
 
 async def main(args: argparse.Namespace) -> int:
@@ -85,6 +89,7 @@ async def main(args: argparse.Namespace) -> int:
             chat,
             str(path),
             caption=caption,
+            parse_mode=None if args.raw_caption else "html",
             force_document=True,
             part_size_kb=512,
             attributes=[DocumentAttributeFilename(filename)],
@@ -101,10 +106,15 @@ def parse(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Post a build to the Telegram channel.")
     parser.add_argument("--file", required=True)
     parser.add_argument("--version", required=True)
-    parser.add_argument("--variant", required=True, choices=sorted(HINTS))
+    parser.add_argument("--variant", required=True, choices=VARIANTS)
     parser.add_argument("--chat", default="")
     parser.add_argument("--filename", default="")
-    parser.add_argument("--caption", default="", help="override the generated caption")
+    parser.add_argument("--caption", default="", help="override the generated caption (HTML)")
+    parser.add_argument(
+        "--raw-caption",
+        action="store_true",
+        help="send --caption as plain text instead of parsing it as HTML",
+    )
     return parser.parse_args(argv)
 
 
