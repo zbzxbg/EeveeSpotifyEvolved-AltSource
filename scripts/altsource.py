@@ -602,7 +602,10 @@ def stamp_build(ipa: Path, output: Path, version: str) -> str:
                         if not chunk:
                             break
                         destination.write(chunk)
-        temporary.replace(output)
+    # Windows refuses to replace a file that is still open, and the source
+    # archive stays open until its `with` above exits, so the replace happens
+    # after it.
+    temporary.replace(output)
     return stamped
 
 
