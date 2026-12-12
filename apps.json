@@ -42,6 +42,17 @@
       "versions": [
         {
           "version": "9.2.2",
+          "buildVersion": "920223088",
+          "marketingVersion": "2.5.1",
+          "date": "2026-12-12T14:59:10Z",
+          "localizedDescription": "Built on Spotify 9.2.2. Installs on iOS 16.1 and later - the floor is now Spotify's own MinimumOSVersion, so TrollStore and the 16.x jailbreaks can run this build too.\n\nWhat changed from 2.5.0\n- The iOS floor is 16.1 instead of 17.4.\n- Translation.framework is weak-linked. System lyrics translation still needs iOS 26; below it the feature is absent rather than fatal.\n- Three iOS 17-only view APIs were replaced with 16-compatible equivalents (two-parameter onChange, spring(duration:bounce:), numericText transitions).\n\nEverything else is the 2.5.0 feature set: karaoke vocal separation (experimental, iOS 18+), landscape lyrics, speed and pitch, Genius line meanings, per-song lyric sources, the 15-band graphic EQ with AutoEq import, Apple Music wordmark and concerts, motion artwork, word-by-word lock-screen lyrics.",
+          "downloadURL": "https://files.catbox.moe/whhdoq.ipa",
+          "size": 155719402,
+          "sha256": "e92ce291390dd71debbaf67a452956ec7fda49aaaf047b4333f2f2a23230aab3",
+          "minOSVersion": "16.1"
+        },
+        {
+          "version": "9.2.2",
           "buildVersion": "920223087",
           "marketingVersion": "2.5.0",
           "date": "2026-12-12T12:33:40Z",
