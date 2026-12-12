@@ -42,6 +42,17 @@
       "versions": [
         {
           "version": "9.2.2",
+          "buildVersion": "920223087",
+          "marketingVersion": "2.5.0",
+          "date": "2026-12-12T12:44:48Z",
+          "localizedDescription": "Built on Spotify 9.2.2. The deb runs on 9.2.2 and 9.2.6; a 9.2.6 IPA can be built from the same workflow with your own decrypted copy.\n\nNew\n- Karaoke vocal separation (experimental, off by default): the wand above the like button removes the vocal, a long-press sets how much is left. Needs iOS 18 or later, a recent iPhone and a one-time model download (30 MB or 209 MB) under Settings > Advanced > Experiments. Verified on Spotify 9.2.2 only.\n- Spotify's own vocal removal, reachable from the Spotify features page. It does not take effect on the Apple Music player layout; switch the now-playing style back to Spotify's own to use it.\n- Landscape lyrics on the Apple Music player: cover, progress and controls on the left, the lyrics on the right, and the left column steps aside while the lyrics scroll.\n- Playback speed and pitch, from the top-right menu on the Apple Music player. Neither value is saved.\n- Line meanings: long-press a lyric line that carries a Genius annotation.\n- Per-song lyric sources: a song can skip a source (automatic order only).\n- Audio: 15-band graphic EQ, AutoEq parametric-EQ import, settings per output device, left/right balance, adjustable compressor speed, and a limiter in place of clipping.\n- Artist page: Apple Music's designed wordmark replaces the name where the catalogue has one, and an upcoming-concerts row (Songkick) sits under the latest release.\n- Apple Music's motion artwork plays over album and artist headers, and behind the cover on the Apple Music player.\n- Lock screen: word-by-word fill for the lyric clip (experimental).\n- Less drain on the battery: polling and rendering stop when the app is in the background, the page is gone or the feature is off.\n\nFixes\n- Spotify 9.2.6: custom lyrics not loading, and an inverted play/pause glyph.\n- Three crash paths: window lookup, gesture replay and the session-expiry loop.\n- Importing a streaming history into Listening stats failing.\n- Japanese romanization handled incorrectly.\n- Lyrics sources no longer serve an instrumental, live or cover version as this song's lyrics (LRCLIB, Genius, PetitLyrics and others).\n\nChanged\n- A gap now counts as an interlude from 15 seconds instead of 4.\n- Album, playlist and artist pages take their field colour by clustering the cover.\n- Telemetry is blocked by default; the switch still turns it off.\n- Settings: the build name and the Telegram group are at the top, and a feature's sub-options appear only while it is on.\n- BiniLyrics is now LRC.RED, queried at lrc.red, with an ISRC lookup.\n\nRemoved\n- The locally rendered lock-screen loop, the third animated-artwork source.\n- Track artwork in the listening stats.\n- TrollStore from the install paths.\n- Some leftover probes.",
+          "downloadURL": "https://files.catbox.moe/jkhzh2.ipa",
+          "size": 157526011,
+          "sha256": "532452bedae0d9a4827ec40cd278b3cccbd0b23b45f6b38969afc7ad40fd07e5",
+          "minOSVersion": "17.4"
+        },
+        {
+          "version": "9.2.2",
           "buildVersion": "920222987",
           "marketingVersion": "2.4.0",
           "date": "2026-11-29T06:42:44Z",
