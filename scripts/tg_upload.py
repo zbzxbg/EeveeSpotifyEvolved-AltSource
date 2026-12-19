@@ -58,7 +58,7 @@ def caption_for(path: pathlib.Path, version: str, variant: str) -> str:
     and its web preview keeps the plain-text fallback readable."""
     info = inspect_ipa(path)
     title = f"v{version}-plain" if variant == "plain" else f"v{version}-patched(zxPluginsInject)"
-    ios = info.minimum_os or "17.4"
+    ios = info.minimum_os or "16.1"
     return "\n".join(
         [
             f"<b>{title}</b>",

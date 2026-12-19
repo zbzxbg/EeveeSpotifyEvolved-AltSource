@@ -3,10 +3,13 @@
 An [AltStore / SideStore source](https://faq.altstore.io/developers/make-a-source) for
 [EeveeSpotify Evolved](https://github.com/zbzxbg/EeveeSpotifyEvolved).
 
-| Source | File | Build inside |
-|---|---|---|
-| Main | [`apps.json`](apps.json) | the unpatched IPA — free/enterprise certificate, SideStore, AltStore, Sideloadly, LiveContainer |
-| Patched | [`apps-patched.json`](apps-patched.json) | the same build plus `zxPluginsInject.dylib` — TrollStore, or a re-signed install that breaks around login/keychain |
+| Source | File | Build inside | Use for |
+|---|---|---|---|
+| Plain | [`apps.json`](apps.json) | the unpatched IPA | TrollStore and LiveContainer |
+| Patched | [`apps-patched.json`](apps-patched.json) | the same build plus `zxPluginsInject.dylib` | AltStore, SideStore, Sideloadly, and any free, paid or enterprise certificate |
+
+The landing page's download buttons read `downloadURL` from the latest entry in these
+manifests, so publishing a release does not require editing `index.html`.
 
 Landing page (GitHub Pages): <https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/>
 

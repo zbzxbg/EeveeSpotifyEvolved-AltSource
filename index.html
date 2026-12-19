@@ -36,6 +36,8 @@
     font-size: .875rem;
   }
   a.button:hover { border-color: #1db954; }
+  a.button.primary { background: #1db954; border-color: #1db954; color: #08130b; font-weight: 600; }
+  a.button.primary:hover { background: #25d366; border-color: #25d366; }
   code {
     font-size: .8125rem;
     word-break: break-all;
@@ -47,36 +49,36 @@
 <body>
 
 <h1>EeveeSpotify Evolved</h1>
-<p class="lede">Spotify with the EeveeSpotify Evolved tweak built in — add one of these sources to AltStore or SideStore.</p>
+<p class="lede">Spotify, arranged like Apple Music, and built for people who read the lyrics. Choose the build that matches how you install Spotify.</p>
 
 <section>
-  <h2>Main source — unpatched IPA</h2>
-  <p>For a free or enterprise certificate, SideStore, AltStore and Sideloadly. This is the build the project recommends.</p>
-  <p class="muted"><code>apps.json</code></p>
+  <h2>Plain build — TrollStore and LiveContainer</h2>
+  <p><strong>Use the unpatched IPA for TrollStore or LiveContainer.</strong> TrollStore keeps the app's existing entitlements, so it does not need the shim. LiveContainer provides its own keychain and app-group handling, so the shim would conflict.</p>
+  <p class="muted"><code>apps.json</code> · no zxPluginsInject</p>
   <div class="links">
-    <a class="button" href="altstore://source?url=https%3A%2F%2Fzbzxbg.github.io%2FEeveeSpotifyEvolved-AltSource%2Fapps.json">Add to AltStore</a>
-    <a class="button" href="sidestore://source?url=https%3A%2F%2Fzbzxbg.github.io%2FEeveeSpotifyEvolved-AltSource%2Fapps.json">Add to SideStore</a>
+    <a class="button primary" data-source="apps.json" href="https://files.catbox.moe/whhdoq.ipa">Download plain IPA</a>
     <a class="button" href="apps.json">View source JSON</a>
   </div>
 </section>
 
 <section>
-  <h2>Patched source — with zxPluginsInject</h2>
-  <p>The same build plus the sideload shim. Use it when an unpatched install gets through but cannot sign in or misbehaves around the keychain, and for TrollStore.</p>
+  <h2>Patched build — certificate-signed installs</h2>
+  <p><strong>Use the patched IPA for AltStore, SideStore, Sideloadly, and any free, paid or enterprise certificate.</strong> Re-signing replaces Spotify's entitlements, so this build adds <code>zxPluginsInject.dylib</code> to repair the keychain access group and stub app groups. Without it, login may not survive a relaunch.</p>
   <p class="muted">Do not add both sources at once — both describe <code>com.spotify.client</code>, so only one can be installed.</p>
-  <p class="muted"><code>apps-patched.json</code></p>
+  <p class="muted"><code>apps-patched.json</code> · with zxPluginsInject</p>
   <div class="links">
     <a class="button" href="altstore://source?url=https%3A%2F%2Fzbzxbg.github.io%2FEeveeSpotifyEvolved-AltSource%2Fapps-patched.json">Add to AltStore</a>
     <a class="button" href="sidestore://source?url=https%3A%2F%2Fzbzxbg.github.io%2FEeveeSpotifyEvolved-AltSource%2Fapps-patched.json">Add to SideStore</a>
+    <a class="button primary" data-source="apps-patched.json" href="https://files.catbox.moe/mdwhdu.ipa">Download patched IPA</a>
     <a class="button" href="apps-patched.json">View source JSON</a>
   </div>
 </section>
 
 <section>
   <h2>Before you install</h2>
-  <p>iOS 17.4 or later, with Spotify 9.2.2 as the base app.</p>
-  <p>No offline downloads and no lossless audio — those are out of scope for this project.</p>
-  <p>Not affiliated with Spotify AB.</p>
+  <p><strong>iOS 16.1 or later.</strong> iOS 26 is the showcase: the liquid-glass layout, in-page lyrics and lock-screen lyrics need it.</p>
+  <p><strong>Spotify 9.2.2 is the base app</strong> for the IPAs on this page.</p>
+  <p>No offline downloads and no lossless audio — those are out of scope for this project. Not affiliated with Spotify AB.</p>
 </section>
 
 <section>
@@ -88,8 +90,24 @@
 </section>
 
 <footer>
-  <a href="https://github.com/zbzxbg/EeveeSpotifyEvolved">github.com/zbzxbg/EeveeSpotifyEvolved</a>
+  <a href="https://github.com/zbzxbg/EeveeSpotifyEvolved">Source, release notes and full requirements on GitHub</a>
 </footer>
+
+<script>
+// Follow the latest release in each manifest instead of hard-coding it here.
+for (const link of document.querySelectorAll("a[data-source]")) {
+  fetch(link.dataset.source)
+    .then((response) => {
+      if (!response.ok) throw new Error("source manifest unavailable");
+      return response.json();
+    })
+    .then((source) => {
+      const url = source.apps && source.apps[0] && source.apps[0].versions[0] && source.apps[0].versions[0].downloadURL;
+      if (typeof url === "string" && url.startsWith("https://")) link.href = url;
+    })
+    .catch(() => {});
+}
+</script>
 
 </body>
 </html>
